@@ -1,0 +1,29 @@
+name: Bug report
+description: Something in Heapbook does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to the drop-off screen
+        2. Tap the 5 gal bucket
+        3. …
+  - type: input
+    id: version
+    attributes:
+      label: Heapbook version and build
+      description: Shown in the footer of every page, e.g. "v1.0.0 · build 12 · abc1234".
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Android 15, Chrome 140

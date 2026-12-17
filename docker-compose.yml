@@ -1,0 +1,36 @@
+# Run Heapbook with PostgreSQL:
+#   docker compose up -d
+#   open http://localhost:3000 and create the first site.
+# Load the demo site instead (wipes the database):
+#   docker compose run --rm app node scripts/seed-demo.js --reset
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: heapbook
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-heapbook}
+      POSTGRES_DB: heapbook
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U heapbook']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    image: ghcr.io/lobojoel2003/heapbook:${HEAPBOOK_VERSION:-latest}
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://heapbook:${POSTGRES_PASSWORD:-heapbook}@db:5432/heapbook
+      ORIGIN: ${ORIGIN:-http://localhost:3000}
+    ports:
+      - '3000:3000'
+
+volumes:
+  pgdata:

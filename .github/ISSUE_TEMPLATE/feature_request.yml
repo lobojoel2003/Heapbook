@@ -1,0 +1,15 @@
+name: Feature or report template request
+description: Ask for a feature, or a report template for your state or funder.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need to do?
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: For a report template
+      description: Which state agency or funder, a link to their form or rules, and the figures they ask for.

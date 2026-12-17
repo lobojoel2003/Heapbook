@@ -247,10 +247,10 @@ and at `GET /api/health`:
 - **CI** runs lint, type checks, unit tests, the build and the end-to-end suite on every push and
   pull request, and builds the Docker image. Pushes to `main` publish
   `ghcr.io/lobojoel2003/heapbook:edge`.
-- **Releases** start from a `vX.Y.Z` tag. The release workflow checks the tag matches
-  `package.json`, reruns the tests, publishes multi-arch images tagged `X.Y.Z`, `X.Y`, `X` and
-  `latest`, and attaches a server bundle with its SHA-256 checksum to a GitHub release, with
-  notes from [CHANGELOG.md](CHANGELOG.md).
+- **Releases** start when the version in `package.json` changes on `main` (or when a matching
+  `vX.Y.Z` tag is pushed). The release workflow reruns the tests, publishes multi-arch images
+  tagged `X.Y.Z`, `X.Y`, `X` and `latest`, tags the commit, and attaches a server bundle with
+  its SHA-256 checksum to a GitHub release, with notes from [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing
 

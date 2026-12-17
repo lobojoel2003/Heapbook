@@ -52,17 +52,21 @@ output is a worksheet rather than the agency's own form.
 
 ## Releasing
 
-Heapbook follows [Semantic Versioning](https://semver.org). Maintainers release from `main`:
+Heapbook follows [Semantic Versioning](https://semver.org). Maintainers release from `main` by
+bumping the version:
 
 ```bash
 npm version minor --no-git-tag-version   # or patch / major
-# move the Unreleased notes in CHANGELOG.md under the new version and date
-git commit -am "Release v1.1.0"
-git tag -a v1.1.0 -m "Heapbook v1.1.0"
-git push origin main v1.1.0
+# move the Unreleased notes in CHANGELOG.md under "## [1.1.0] - <date>"
+git commit -am "Release 1.1.0"
+git push origin main
 ```
 
-Pushing the tag runs `.github/workflows/release.yml`, which checks the tag matches
-`package.json`, runs every test, builds the server bundle and a multi-arch image
-(`ghcr.io/lobojoel2003/heapbook:1.1.0`, `1.1`, `1`, `latest`), and publishes a GitHub release
-with the CHANGELOG notes. The CI run number becomes the build number shown in the app footer.
+When `package.json` on `main` has a version with no matching tag, the release workflow
+(`.github/workflows/release.yml`) checks that `CHANGELOG.md` has a section for it, reruns every
+test, builds the server bundle and a multi-arch image (`ghcr.io/lobojoel2003/heapbook:1.1.0`,
+`1.1`, `1`, `latest`), creates the `v1.1.0` tag, and publishes a GitHub release with the
+changelog notes. Pushing a `v1.1.0` tag yourself does the same; the tag must match
+`package.json`.
+
+The CI run number becomes the build number shown in the app footer and at `/api/health`.

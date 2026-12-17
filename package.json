@@ -1,0 +1,74 @@
+{
+	"name": "heapbook",
+	"version": "1.0.0",
+	"description": "Drop-offs, piles and reports for community composters.",
+	"private": true,
+	"license": "AGPL-3.0-or-later",
+	"author": "Joel Stain Lobo",
+	"homepage": "https://github.com/lobojoel2003/Heapbook#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/lobojoel2003/Heapbook.git"
+	},
+	"bugs": {
+		"url": "https://github.com/lobojoel2003/Heapbook/issues"
+	},
+	"keywords": [
+		"composting",
+		"community-composting",
+		"food-scraps",
+		"waste-diversion",
+		"sveltekit",
+		"pwa",
+		"web-bluetooth",
+		"postgresql"
+	],
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"engines": {
+		"node": ">=22.17"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"start": "node build",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+		"lint": "prettier --check . && eslint .",
+		"format": "prettier --write .",
+		"test": "npm run test:unit",
+		"test:unit": "vitest run",
+		"test:e2e": "playwright test --trace off",
+		"db:migrate": "node scripts/migrate.js",
+		"db:seed": "node scripts/seed-demo.js",
+		"screenshots": "node scripts/screenshots.js"
+	},
+	"dependencies": {
+		"postgres": "^3.4.11"
+	},
+	"devDependencies": {
+		"@sveltejs/kit": "^3.5.3",
+		"@sveltejs/adapter-node": "^6.0.7",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"svelte": "^5.61.1",
+		"vite": "^8.4.4",
+		"typescript": "~6.0.2",
+		"svelte-check": "^4.8.1",
+		"@types/node": "^22.19.0",
+		"vitest": "^5.1.2",
+		"@playwright/test": "1.63.0",
+		"eslint": "^9.39.5",
+		"@eslint/js": "^9.39.1",
+		"eslint-plugin-svelte": "^3.24.1",
+		"typescript-eslint": "^8.76.0",
+		"globals": "^16.5.0",
+		"prettier": "^3.10.3",
+		"prettier-plugin-svelte": "^4.2.0",
+		"eslint-config-prettier": "^10.1.8",
+		"@fontsource-variable/fraunces": "^5.3.2",
+		"@fontsource-variable/inter": "^5.2.8"
+	}
+}

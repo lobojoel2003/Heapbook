@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --no-audit --no-fund
@@ -12,7 +12,7 @@ ARG BUILD_DATE=""
 ENV APP_VERSION=${APP_VERSION} BUILD_NUMBER=${BUILD_NUMBER} GIT_SHA=${GIT_SHA} BUILD_DATE=${BUILD_DATE}
 RUN npm run build && npm prune --omit=dev --no-audit --no-fund
 
-FROM node:22-alpine
+FROM node:25-alpine
 ARG APP_VERSION=""
 ARG BUILD_NUMBER=0
 ARG GIT_SHA=unknown

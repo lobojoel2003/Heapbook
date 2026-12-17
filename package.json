@@ -47,7 +47,7 @@
 		"screenshots": "node scripts/screenshots.js"
 	},
 	"dependencies": {
-		"postgres": "^3.4.11"
+		"postgres": "^4.3.0"
 	},
 	"devDependencies": {
 		"@sveltejs/kit": "^3.5.3",
